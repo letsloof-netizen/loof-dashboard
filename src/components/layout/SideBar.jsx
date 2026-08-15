@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   LineChart, LogOut, Users
@@ -62,13 +61,18 @@ export default function SideBar() {
                                 </div>
                             );
                         })}
-                        <Link
-                            href="/auth/logout"
-                            className="flex items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground w-full my-4 px-8 py-2 mt-auto"
-                        >
-                            <LogOut className="h-4 w-4" />
-                            Logout
-                        </Link>
+                        {/* A plain form POST, not a <Link>: next/link prefetches
+                            GET hrefs (viewport + hover, with credentials), which
+                            hit the logout route and cleared the session on load. */}
+                        <form action="/auth/logout" method="post" className="mt-auto">
+                            <button
+                                type="submit"
+                                className="flex items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground w-full my-4 px-8 py-2"
+                            >
+                                <LogOut className="h-4 w-4" />
+                                Logout
+                            </button>
+                        </form>
                     </nav>
 
                 </ScrollArea>
